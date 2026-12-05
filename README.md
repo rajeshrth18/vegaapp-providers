@@ -77,6 +77,7 @@ The `manifest.json` file located in the root of the repository defines the metad
 - **`version`**: The current version of your provider (after changes in a provider bump the version provider will update autmatically in app).
 - **`icon`**: An optional URL to an icon image for your provider.
 - **`type`**: The scope of your provider (usually set to `"global"`).
+- **`adult`**: Set to `true` for an 18+ provider, including all sources it exposes. Vega can label or hide the provider using this flag.
 - **`disabled`**: If set to `true`, the app will hide and disable this provider.
 
 **Important:** Every time you add a new provider folder to `providers/`, you **must** add a corresponding entry to `manifest.json`!

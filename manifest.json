@@ -1,11 +1,11 @@
 [
   {
-    "display_name": "EXAMPLE",
-    "value": "example",
-    "version": "1.0",
-    "icon": "",
+    "display_name": "NSFW",
+    "value": "nsfw",
+    "version": "1.2",
+    "icon": "https://raw.githubusercontent.com/phisher98/Utils/main/eporner.ico",
     "type": "global",
-    "hasSettings": true,
+    "adult": true,
     "disabled": false
   }
 ]
