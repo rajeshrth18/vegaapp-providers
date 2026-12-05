@@ -6,16 +6,17 @@ const { getPosts, getSearchPosts } = require("../dist/nsfw/posts");
 const { getMeta } = require("../dist/nsfw/meta");
 const { getStream } = require("../dist/nsfw/stream");
 
-test("new sources are listed once with their language filters", () => {
+test("each source is listed once by name in the home catalog", () => {
+  assert.deepEqual(catalog, genres);
+  assert.ok(catalog.length > 13);
+  assert.equal(new Set(catalog.map((item) => item.filter)).size, catalog.length);
+  assert.ok(catalog.every((item) => item.filter === `source:${item.title}`));
   for (const id of [
     "AllClassicPorn", "EFukt", "Evooli", "FapGoat", "Fyptt",
     "Koreanpornmovie", "NetFapX", "PerfectGirls", "PornHat", "Pornocarioca",
     "Pornslash", "Xpaja", "Yesporn",
   ]) {
-    assert.equal(genres.filter((item) => item.filter === `source:${id}`).length, 1);
-  }
-  for (const language of ["tr", "kr", "pt-BR", "es"]) {
-    assert.ok(catalog.some((item) => item.filter === `language:${language}`));
+    assert.equal(catalog.filter((item) => item.title === id).length, 1);
   }
 });
 
@@ -93,7 +94,7 @@ test("a new source flows from listing through metadata to stream", async () => {
   };
   const signal = new AbortController().signal;
   const posts = await getPosts({
-    filter: "source:FapGoat",
+    filter: catalog.find((item) => item.title === "FapGoat").filter,
     page: 1,
     providerValue: "nsfw",
     signal,
